@@ -1,0 +1,317 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: #f5f3ed;
+	color: #23332f;
+	font:
+		16px / 1.5 system-ui,
+		sans-serif;
+}
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+button,
+select {
+	cursor: pointer;
+}
+button,
+select,
+input,
+textarea {
+	border: 1px solid #bcbeb2;
+	border-radius: 7px;
+	background: #fffefa;
+	padding: 7px 12px;
+}
+button:hover,
+select:hover {
+	background: #e6ede4;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+	outline: 3px solid #377267;
+	outline-offset: 3px;
+}
+button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+.mast {
+	height: 77px;
+	padding: 0 max(5vw, calc((100vw - 1050px) / 2));
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	background: #fcfbf6;
+	border-bottom: 1px solid #d6d6ca;
+	white-space: nowrap;
+}
+.mast span,
+small,
+figcaption span,
+.intro p {
+	color: #57645d;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	text-decoration: none;
+	color: inherit;
+	font:
+		bold 35px Georgia,
+		serif;
+	letter-spacing: -1.7px;
+}
+.brand img {
+	width: 37px;
+}
+.mast span {
+	font-size: 14px;
+	border-left: 1px solid #bbbfb3;
+	padding-left: 20px;
+}
+main {
+	display: grid;
+	grid-template-columns: 205px minmax(0, 700px);
+	gap: clamp(20px, 5vw, 72px);
+	max-width: 1050px;
+	margin: auto;
+	padding: 36px 18px 80px;
+}
+aside nav {
+	display: grid;
+	gap: 4px;
+}
+.profile {
+	border-top: 1px solid #cccec2;
+	margin-top: 22px;
+	padding: 18px 10px;
+}
+small {
+	display: block;
+	font-size: 13px;
+}
+nav button,
+footer button,
+.tools button {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	background: transparent;
+	border: 0;
+}
+nav button {
+	min-height: 44px;
+	text-align: left;
+}
+button[aria-pressed="true"] {
+	background: #d9e7dc;
+	color: #214c41;
+}
+svg {
+	width: 18px;
+	height: 18px;
+}
+h1,
+h2,
+h3 {
+	font-family: Georgia, serif;
+	margin: 0;
+}
+h1 {
+	font-size: clamp(40px, 6vw, 64px);
+	font-weight: 500;
+	line-height: 1.03;
+	letter-spacing: -2.5px;
+}
+.intro p {
+	margin: 8px 0 24px;
+}
+.composer,
+article {
+	background: #fffefa;
+	border: 1px solid #d1d3c7;
+	border-radius: 13px;
+	padding: 20px;
+	margin-bottom: 16px;
+}
+.composer {
+	border-top: 3px solid #638777;
+}
+form label {
+	display: block;
+	font:
+		bold 19px Georgia,
+		serif;
+	margin-bottom: 8px;
+}
+textarea {
+	width: 100%;
+	resize: vertical;
+	min-height: 65px;
+}
+.formfoot,
+.filter,
+.by,
+footer,
+.tools {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+.formfoot {
+	margin-top: 8px;
+}
+.spacer,
+.end,
+.tools {
+	margin-left: auto;
+}
+.primary {
+	background: #28574b;
+	color: white;
+	border-color: #28574b;
+}
+.primary:hover {
+	background: #20453c;
+}
+.filter {
+	margin: 18px 0 12px;
+}
+.search {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 1;
+	min-width: 0;
+	background: #fffefa;
+	border: 1px solid #bcbeb2;
+	padding-left: 10px;
+	border-radius: 7px;
+}
+.search input {
+	min-width: 0;
+	width: 100%;
+	border: 0;
+}
+.avatar {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	font:
+		bold 15px Georgia,
+		serif;
+	background: #d7e5dc;
+}
+.tone1 {
+	background: #e8dcc8;
+}
+.tone2 {
+	background: #e1ddea;
+}
+.copy,
+.thread p {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.copy {
+	line-height: 1.65;
+}
+.by strong {
+	font-size: 15px;
+}
+figure {
+	margin: 14px 0;
+}
+figure img {
+	display: block;
+	width: 100%;
+	border-radius: 6px;
+}
+figcaption {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	font:
+		italic 15px Georgia,
+		serif;
+	margin: 8px 0 16px;
+}
+figcaption span {
+	font: 12px system-ui;
+}
+footer {
+	border-top: 1px solid #dedfd4;
+	padding-top: 6px;
+}
+footer button {
+	min-height: 40px;
+}
+.thread {
+	border-top: 1px solid #dedfd4;
+	padding-top: 12px;
+}
+.notice:not(:empty) {
+	margin: 8px 0;
+	color: #345d4c;
+}
+fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+@media (max-width: 700px) {
+	main {
+		display: block;
+		padding: 14px 14px 50px;
+	}
+	.mast {
+		height: 60px;
+		padding: 0 16px;
+	}
+	.mast span {
+		font-size: 12px;
+	}
+	.profile {
+		display: none;
+	}
+	aside nav {
+		display: flex;
+		margin-bottom: 20px;
+		gap: 2px;
+	}
+	nav button {
+		font-size: 14px;
+		padding: 8px;
+	}
+	.composer,
+	article {
+		padding: 15px;
+	}
+	.tools button {
+		padding: 5px;
+	}
+	.intro p {
+		margin-bottom: 18px;
+	}
+}

@@ -1,40 +1,25 @@
-<h1 align="left">🌐 Aroura Social Media App</h1>
+# Aurora
 
-###
+[Open the community journal](https://mohammad-shaikh-ibrahim.github.io/Social_Media_Project/)
 
-<p align="left">Aroura is a dynamic social media front-end web application built with HTML, CSS, and JavaScript, with real-time data fetched from a backend API using Axios. The platform offers an engaging user experience and simulates core social media features.</p>
+A small social feed for field notes on design, the outdoors and everyday life. Write as Robin Vale, a fictional member of the journal. Publish a note, start a comment thread or bookmark a print to return to later.
 
-###
+## Using the feed
 
-<h2 align="left">📸 Demo</h2>
-This Simple Demo The Project Need Some Updates:
+Choose a topic when composing. Edit or delete your own posts from their cards. Like, comment on or bookmark any entry. Combine search with a topic in the journal, your posts or your bookmarks.
 
-![image](https://github.com/user-attachments/assets/b14d5b04-6e35-419b-8de9-27b065908d1e)
+Changes stay in this browser under the local storage key `aurora.journal.v1`. Clearing site data clears the journal. Fictional accounts and initial reactions are sample content. There is no sign-in, remote API or cross-device sync. The original JavaScript implementation remains in Git history.
 
-###
+## Development
 
-<h2 align="left">🚀 Features</h2>
+Use Node 24 and npm. Run `npm ci`, then `npm run dev` and open the address shown by Vite. Run `npm run lint`, `npm test` and `npm run build` before publishing. The build type-checks the app first.
 
-###
+For the production browser smoke test, start `npm run preview -- --port 4173` and run `node tests/browser.mjs` in another terminal with Google Chrome installed. Set `AURORA_URL` to exercise a deployed build in isolated browser contexts.
 
-<p align="left">👤 User profiles with personal details<br><br>📰 Newsfeed displaying posts from backend<br><br>✍️ Create, edit, and delete posts<br><br>👍 Like and comment system<br><br>🔍 Search for users or posts<br><br>📲 Responsive design for all devices<br><br>🔄 Axios-powered real-time API calls<br><br>📌Pagination and infinite scroll<br><br>🌐Auth system (login/register)<br><br>📁 Clean and organized code structure</p>
+## Code and publication
 
-###
-
-<h2 align="left">🛠️ Built With</h2>
-
-###
-
-<p align="left">HTML5<br><br>CSS3<br><br>JavaScript (ES6+)<br><br>Axios<br><br>Bootstrap<br><br>RESTful API (Backend Integration)</p>
-
-###
-
-## Preview
-
-From the repository root, serve the files with Python 3:
-
-```sh
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000/index.html` in a browser.
+- `src/features/feed` contains post types, validation, seed content, filtering and the interactive entry card.
+- `src/shared/Editor.tsx` provides labeled forms for posts, editing and comments.
+- `src/main.tsx` manages browser storage, views and feed composition. The responsive layout is in `src/style.css`.
+- The logo and hillside print in `public` are original vector artwork. Interface icons are from Lucide.
+- GitHub Actions validates main and deploys only the compiled dist directory to Pages. Vite uses the original case-sensitive repository path.
