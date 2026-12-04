@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PanelsTopLeft, Bookmark, PenLine, Search } from "lucide-react";
 import { Entry } from "./features/feed/Entry";
 import {
@@ -33,8 +33,30 @@ function App() {
 		[topic, setTopic] = useState(""),
 		[draftTopic, setDraftTopic] = useState(topics[0]),
 		[message, setMessage] = useState("");
+	const [order, setOrder] = useState("Feed order");
+	useEffect(() => {
+		function reveal() {
+			if (
+				/^#entry-(folded-hills|inlet-path|morning-pages)$/.test(location.hash)
+			) {
+				setView("Journal");
+				setTopic("");
+				setQuery("");
+				requestAnimationFrame(() =>
+					document.getElementById(location.hash.slice(1))?.focus(),
+				);
+			}
+		}
+		reveal();
+		window.addEventListener("hashchange", reveal);
+		return () => window.removeEventListener("hashchange", reveal);
+	}, []);
 	const posts = state.posts,
 		visible = posts.filter((p) => matches(p, view, query, topic));
+	if (order === "Most liked")
+		visible.sort(
+			(a, b) => b.likes + Number(b.liked) - a.likes - Number(a.liked),
+		);
 	function commit(fn: (p: Post[]) => Post[], status: string) {
 		try {
 			const raw = localStorage.getItem(key);
@@ -42,10 +64,12 @@ function App() {
 			localStorage.setItem(key, JSON.stringify(next));
 			setState({ posts: next, error: "" });
 			setMessage(status);
+			return true;
 		} catch {
 			setMessage(
 				"Changes could not be saved. Check browser storage before continuing.",
 			);
+			return false;
 		}
 	}
 	function navigate(next: string) {
@@ -60,26 +84,39 @@ function App() {
 					<img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
 					Aurora
 				</a>
-				<span>Community journal</span>
+				<nav aria-label="Feed views">
+					{(["Journal", "Bookmarks", "My posts"] as const).map((v, i) => {
+						const Icon = [PanelsTopLeft, Bookmark, PenLine][i];
+						return (
+							<button
+								type="button"
+								key={v}
+								aria-pressed={v === view}
+								onClick={() => navigate(v)}
+							>
+								<Icon />
+								{v}
+							</button>
+						);
+					})}
+				</nav>
 			</header>
 			<main>
 				<aside>
-					<nav aria-label="Feed views">
-						{(["Journal", "Bookmarks", "My posts"] as const).map((v, i) => {
-							const Icon = [PanelsTopLeft, Bookmark, PenLine][i];
-							return (
-								<button
-									type="button"
-									key={v}
-									aria-pressed={v === view}
-									onClick={() => navigate(v)}
-								>
-									<Icon />
-									{v}
-								</button>
-							);
-						})}
-					</nav>
+					<h2>Topics</h2>
+					<div className="topics">
+						{["", ...topics].map((t) => (
+							<button
+								key={t}
+								type="button"
+								aria-pressed={topic === t}
+								onClick={() => setTopic(t)}
+							>
+								{t || "All topics"}{" "}
+								<b>{posts.filter((p) => matches(p, view, query, t)).length}</b>
+							</button>
+						))}
+					</div>
 					<div className="profile">
 						<strong>{me}</strong>
 						<small>Fictional profile · Local demo</small>
@@ -102,6 +139,7 @@ function App() {
 						{view === "Journal" && (
 							<div className="composer">
 								<Editor
+									draftKey="aurora.draft.v1"
 									label="Share a field note"
 									action="Publish"
 									topics={
@@ -117,7 +155,8 @@ function App() {
 									}
 									onSave={(text) => {
 										const p = makePost(text, draftTopic);
-										commit((items) => [p, ...items], "Post published.");
+										if (!commit((items) => [p, ...items], "Post published."))
+											return false;
 										navigate("Journal");
 									}}
 								/>
@@ -134,14 +173,12 @@ function App() {
 								/>
 							</label>
 							<select
-								aria-label="Filter topic"
-								value={topic}
-								onChange={(e) => setTopic(e.target.value)}
+								aria-label="Order entries"
+								value={order}
+								onChange={(e) => setOrder(e.target.value)}
 							>
-								<option value="">All topics</option>
-								{topics.map((t) => (
-									<option key={t}>{t}</option>
-								))}
+								<option>Feed order</option>
+								<option>Most liked</option>
 							</select>
 						</div>
 						<div role="status" className="notice">

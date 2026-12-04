@@ -1,6 +1,7 @@
 import { Bookmark, Heart, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Editor } from "../../shared/Editor";
+import { Share, slug } from "./Share";
 import { me, type Post } from "./model";
 export function Entry({
 	p,
@@ -14,7 +15,7 @@ export function Entry({
 	const [mode, setMode] = useState(""),
 		[thread, setThread] = useState(false);
 	return (
-		<article>
+		<article id={slug(p) ? "entry-" + slug(p) : undefined} tabIndex={-1}>
 			<header className="by">
 				<span className={"avatar tone" + (p.author.charCodeAt(0) % 3)}>
 					{p.author
@@ -81,7 +82,8 @@ export function Entry({
 					aria-pressed={p.liked}
 					onClick={() => update((v) => ({ ...v, liked: !v.liked }))}
 				>
-					<Heart />
+					<Heart fill={p.liked ? "currentColor" : "none"} />
+					{p.liked ? "Liked" : "Like"}
 					{p.likes + Number(p.liked)}
 				</button>
 				<button
@@ -91,6 +93,7 @@ export function Entry({
 					onClick={() => setThread(!thread)}
 				>
 					<MessageCircle />
+					Comment
 					{p.replies.length}
 				</button>
 				<button
@@ -100,8 +103,10 @@ export function Entry({
 					aria-pressed={p.saved}
 					onClick={() => update((v) => ({ ...v, saved: !v.saved }))}
 				>
-					<Bookmark />
+					<Bookmark fill={p.saved ? "currentColor" : "none"} />
+					{p.saved ? "Saved" : "Save"}
 				</button>
+				<Share post={p} />
 			</footer>
 			{thread && (
 				<section className="thread">

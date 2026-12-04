@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 export function Editor({
 	label,
 	initial = "",
+	draftKey,
 	action,
 	onSave,
 	onCancel,
@@ -9,19 +10,33 @@ export function Editor({
 }: {
 	label: string;
 	initial?: string;
+	draftKey?: string;
 	action: string;
-	onSave: (s: string) => void;
+	onSave: (s: string) => void | boolean;
 	onCancel?: () => void;
 	topics?: React.ReactNode;
 }) {
-	const [value, setValue] = useState(initial),
+	const [value, setValue] = useState(() => {
+			try {
+				return draftKey ? (localStorage.getItem(draftKey) ?? initial) : initial;
+			} catch {
+				return initial;
+			}
+		}),
 		id = useId();
 	return (
 		<form
 			onSubmit={(e) => {
 				e.preventDefault();
 				if (value.trim()) {
-					onSave(value.trim());
+					if (onSave(value.trim()) === false) return;
+					if (draftKey) {
+						try {
+							localStorage.removeItem(draftKey);
+						} catch {
+							/* storage unavailable */
+						}
+					}
 					setValue("");
 				}
 			}}
@@ -33,7 +48,16 @@ export function Editor({
 				maxLength={2000}
 				value={value}
 				placeholder={label}
-				onChange={(e) => setValue(e.target.value)}
+				onChange={(e) => {
+					setValue(e.target.value);
+					if (draftKey) {
+						try {
+							localStorage.setItem(draftKey, e.target.value);
+						} catch {
+							/* keep in-memory draft */
+						}
+					}
+				}}
 			/>
 			<div className="formfoot">
 				{topics}

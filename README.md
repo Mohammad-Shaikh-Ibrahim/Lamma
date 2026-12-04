@@ -1,6 +1,6 @@
 # Aurora
 
-[Open the community journal](https://mohammad-shaikh-ibrahim.github.io/Social_Media_Project/)
+[Open the community journal](https://mohammad-shaikh-ibrahim.github.io/Aurora/)
 
 A small social feed for field notes on design, the outdoors and everyday life. Write as Robin Vale, a fictional member of the journal. Publish a note, start a comment thread or bookmark a print to return to later.
 
@@ -23,3 +23,7 @@ For the production browser smoke test, start `npm run preview -- --port 4173` an
 - `src/main.tsx` manages browser storage, views and feed composition. The responsive layout is in `src/style.css`.
 - The logo and hillside print in `public` are original vector artwork. Interface icons are from Lucide.
 - GitHub Actions validates main and deploys only the compiled dist directory to Pages. Vite uses the original case-sensitive repository path.
+
+## Finding and sharing entries
+
+Use topic counts to narrow a view, or choose Most liked to order matching entries. Unpublished composer text survives reloads in this browser. Share a featured entry to open its public permalink. Personal posts share as text because they live on your device. When native sharing is unavailable Aurora tries the clipboard, then offers a selectable copy field.

@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome" }),
-	url = process.env.AURORA_URL || "http://localhost:4173/Social_Media_Project/";
+	url = process.env.AURORA_URL || "http://localhost:4173/Aurora/";
 try {
 	for (const width of [1280, 375]) {
 		const page = await browser.newPage({ viewport: { width, height: 820 } }),
