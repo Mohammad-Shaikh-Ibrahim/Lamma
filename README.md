@@ -22,7 +22,7 @@ For the production browser smoke test, start `npm run preview -- --port 4173` an
 - `src/shared/Editor.tsx` provides labeled forms for posts, editing and comments.
 - `src/main.tsx` manages browser storage, views and feed composition. The responsive layout is in `src/style.css`.
 - The logo and hillside print in `public` are original vector artwork. Interface icons are from Lucide.
-- GitHub Actions validates main and deploys only the compiled dist directory to Pages. Vite uses the original case-sensitive repository path.
+- GitHub Actions validates main. Pages serves the gh-pages branch at /Aurora/. To release, build main, copy the contents of dist/ into a clean checkout of gh-pages, retain its .nojekyll file, review the diff, then commit and push that branch.
 
 ## Finding and sharing entries
 
