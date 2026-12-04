@@ -28,3 +28,13 @@ This Simple Demo The Project Need Some Updates:
 <p align="left">HTML5<br><br>CSS3<br><br>JavaScript (ES6+)<br><br>Axios<br><br>Bootstrap<br><br>RESTful API (Backend Integration)</p>
 
 ###
+
+## Preview
+
+From the repository root, serve the files with Python 3:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/index.html` in a browser.
