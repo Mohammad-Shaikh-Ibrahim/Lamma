@@ -349,7 +349,7 @@ body {
 main {
 	max-width: 1160px;
 	grid-template-columns: 220px minmax(0, 740px);
-	gap: clamp(60px, 8vw, 120px);
+	gap: clamp(60px, calc(16vw - 76px), 152px);
 	padding-top: 46px;
 }
 aside {
