@@ -859,3 +859,45 @@ select {
 		margin-inline-start: clamp(12px, 2.4vw, 36px);
 	}
 }
+.attachments {
+	grid-column: 2;
+	min-width: 0;
+}
+.attach-actions {
+	display: flex;
+	gap: 8px;
+}
+.attachments label {
+	display: grid;
+	gap: 4px;
+	margin: 10px 0;
+	font: inherit;
+}
+.attachments input,
+.attachments select {
+	min-width: 0;
+	width: 100%;
+}
+.attachments img {
+	max-height: 200px;
+	max-width: 100%;
+	display: block;
+}
+.poll-card {
+	display: grid;
+	gap: 7px;
+	margin-block: 12px;
+}
+.poll-card button,
+.poll-card div {
+	text-align: left;
+	background: #faf4ed;
+	padding: 9px 12px;
+	border-radius: 7px;
+}
+.poll-card strong {
+	float: right;
+}
+.attachments button {
+	margin: 2px;
+}

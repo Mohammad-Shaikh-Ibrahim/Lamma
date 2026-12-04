@@ -1,3 +1,4 @@
+import { PollCard } from "./Attachments";
 import { Bookmark, Heart, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Editor } from "../../shared/Editor";
@@ -64,6 +65,12 @@ export function Entry({
 					</button>
 				</fieldset>
 			)}
+			{p.photo && (
+				<figure>
+					<img src={p.photo.src} alt={p.photo.alt} />
+				</figure>
+			)}
+			{p.poll && <PollCard poll={p.poll} update={update} />}
 			{p.art && (
 				<figure>
 					<img

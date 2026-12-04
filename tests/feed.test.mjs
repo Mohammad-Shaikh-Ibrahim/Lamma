@@ -15,3 +15,13 @@ test("combined feed filters respect the current author, topic and saved state", 
 	assert.ok(!matches(p, "Journal", "", "Design"));
 	assert.ok(matches({ ...p, saved: true }, "Bookmarks", "", ""));
 });
+test('poll validity, expiry boundary, and repeated voting',async()=>{
+ const {validOptions,castVote,validPhoto}=await import('../src/features/feed/model.ts')
+ assert.equal(validOptions(['Walk',' walk ']),false)
+ assert.equal(validOptions(['','Run']),false)
+ const poll={options:['Walk','Run'],closes:1000,vote:null}
+ assert.equal(castVote(poll,1,1000),poll)
+ assert.equal(castVote(poll,2,999),poll)
+ const voted=castVote(poll,1,999);assert.equal(voted.vote,1);assert.equal(castVote(voted,0,999),voted)
+ assert.equal(validPhoto({src:'data:image/svg+xml;base64,FFFF',alt:'test'}),false)
+})

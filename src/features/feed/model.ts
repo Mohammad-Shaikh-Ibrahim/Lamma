@@ -9,6 +9,8 @@ export type Post = {
 	saved: boolean;
 	replies: Reply[];
 	art?: boolean;
+	poll?: Poll;
+	photo?: Photo;
 };
 export const me = "Robin Vale";
 export const key = "aurora.journal.v1";
@@ -68,6 +70,8 @@ export function decode(raw: string): Post[] {
 				p.likes >= 0 &&
 				typeof p.saved === "boolean" &&
 				typeof p.liked === "boolean" &&
+				(p.poll === undefined || validPoll(p.poll)) &&
+				(p.photo === undefined || validPhoto(p.photo)) &&
 				Array.isArray(p.replies) &&
 				p.replies.every(
 					(r: Reply) =>
@@ -87,5 +91,51 @@ export function matches(p: Post, view: string, query: string, topic: string) {
 		[p.author, p.text, p.topic].some((s) =>
 			s.toLowerCase().includes(query.trim().toLowerCase()),
 		)
+	);
+}
+export type Poll = { options: string[]; closes: number; vote: number | null };
+export type Photo = { src: string; alt: string };
+export function validOptions(v: unknown): v is string[] {
+	return (
+		Array.isArray(v) &&
+		v.length >= 2 &&
+		v.length <= 4 &&
+		v.every(
+			(x) => typeof x === "string" && x.trim().length > 0 && x.length <= 60,
+		) &&
+		new Set(v.map((x) => x.trim().toLowerCase())).size === v.length
+	);
+}
+export function validPoll(p: Poll) {
+	return (
+		p &&
+		validOptions(p.options) &&
+		Number.isSafeInteger(p.closes) &&
+		p.closes > 0 &&
+		p.closes < 8640000000000000 &&
+		(p.vote === null ||
+			(Number.isInteger(p.vote) &&
+				Number(p.vote) >= 0 &&
+				Number(p.vote) < p.options.length))
+	);
+}
+export function castVote(p: Poll, i: number, now: number): Poll {
+	return p.vote === null &&
+		now < p.closes &&
+		Number.isInteger(i) &&
+		i >= 0 &&
+		i < p.options.length
+		? { ...p, vote: i }
+		: p;
+}
+export function validPhoto(p: Photo) {
+	return (
+		p &&
+		typeof p.alt === "string" &&
+		p.alt.trim().length > 0 &&
+		p.alt.length <= 180 &&
+		typeof p.src === "string" &&
+		p.src.length <= 120000 &&
+		/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(p.src)
 	);
 }

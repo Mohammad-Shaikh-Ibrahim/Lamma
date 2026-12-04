@@ -1,3 +1,4 @@
+import { AttachmentComposer } from "./features/feed/Attachments";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { PanelsTopLeft, Bookmark, PenLine, Search } from "lucide-react";
@@ -179,6 +180,36 @@ function App() {
 										if (!commit((items) => [p, ...items], "Post published."))
 											return false;
 										navigate("Journal");
+									}}
+								/>
+								<AttachmentComposer
+									publish={(text, attachment) => {
+										const post = {
+											...makePost(text, draftTopic),
+											...attachment,
+										};
+										try {
+											const raw = localStorage.getItem(key);
+											if (
+												post.photo &&
+												(raw ? decode(raw) : posts).filter((p) => p.photo)
+													.length >= 12
+											) {
+												setMessage(
+													"Photo storage is full. Remove an older photo post first.",
+												);
+												return false;
+											}
+										} catch {
+											setMessage("Storage unavailable.");
+											return false;
+										}
+										const ok = commit(
+											(items) => [post, ...items],
+											"Post published.",
+										);
+										if (ok) navigate("Journal");
+										return !!ok;
 									}}
 								/>
 							</div>
