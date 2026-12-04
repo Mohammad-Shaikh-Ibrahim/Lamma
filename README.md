@@ -1,6 +1,6 @@
-# Aurora
+# Lamma
 
-[Open the community journal](https://mohammad-shaikh-ibrahim.github.io/Aurora/)
+[Open the community journal](https://mohammad-shaikh-ibrahim.github.io/Lamma/)
 
 A small social feed for field notes on design, the outdoors and everyday life. Write as Robin Vale, a fictional member of the journal. Publish a note, start a comment thread or bookmark a print to return to later.
 
@@ -22,8 +22,8 @@ For the production browser smoke test, start `npm run preview -- --port 4173` an
 - `src/shared/Editor.tsx` provides labeled forms for posts, editing and comments.
 - `src/main.tsx` manages browser storage, views and feed composition. The responsive layout is in `src/style.css`.
 - The logo and hillside print in `public` are original vector artwork. Interface icons are from Lucide.
-- GitHub Actions validates main. Pages serves the gh-pages branch at /Aurora/. To release, build main, copy the contents of dist/ into a clean checkout of gh-pages, retain its .nojekyll file, review the diff, then commit and push that branch.
+- GitHub Actions validates main. Pages serves the gh-pages branch at /Lamma/. To release, build main, copy the contents of dist/ into a clean checkout of gh-pages, retain its .nojekyll file, review the diff, then commit and push that branch.
 
 ## Finding and sharing entries
 
-Use topic counts to narrow a view, or choose Most liked to order matching entries. Unpublished composer text survives reloads in this browser. Share a featured entry to open its public permalink. Personal posts share as text because they live on your device. When native sharing is unavailable Aurora tries the clipboard, then offers a selectable copy field.
+Use topic counts to narrow a view, or choose Most liked to order matching entries. Unpublished composer text survives reloads in this browser. Share a featured entry to open its public permalink. Personal posts share as text because they live on your device. When native sharing is unavailable Lamma tries the clipboard, then offers a selectable copy field.

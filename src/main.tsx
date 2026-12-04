@@ -79,30 +79,52 @@ function App() {
 	}
 	return (
 		<>
-			<header className="mast">
-				<a href={import.meta.env.BASE_URL} className="brand">
-					<img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
-					Aurora
-				</a>
-				<nav aria-label="Feed views">
-					{(["Journal", "Bookmarks", "My posts"] as const).map((v, i) => {
-						const Icon = [PanelsTopLeft, Bookmark, PenLine][i];
-						return (
-							<button
-								type="button"
-								key={v}
-								aria-pressed={v === view}
-								onClick={() => navigate(v)}
-							>
-								<Icon />
-								{v}
-							</button>
-						);
-					})}
-				</nav>
-			</header>
 			<main>
-				<aside>
+				<aside className="rail">
+					<a href={import.meta.env.BASE_URL} className="brand">
+						<img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
+						Lamma
+					</a>
+					<nav aria-label="Feed views">
+						{(["Journal", "Bookmarks", "My posts"] as const).map((v, i) => {
+							const Icon = [PanelsTopLeft, Bookmark, PenLine][i];
+							return (
+								<button
+									type="button"
+									key={v}
+									aria-pressed={v === view}
+									onClick={() => navigate(v)}
+								>
+									<Icon />
+									{v === "Journal"
+										? "Community feed"
+										: v === "Bookmarks"
+											? "Saved"
+											: v}
+								</button>
+							);
+						})}
+					</nav>
+					<div className="profile">
+						<strong>{me}</strong>
+						<small>Fictional profile · Local demo</small>
+					</div>
+				</aside>
+				<div className="topbar">
+					<strong>
+						Lamma <i lang="ar">لَمّة</i>
+					</strong>
+					<label className="search">
+						<Search />
+						<input
+							aria-label="Search entries"
+							placeholder="Search entries"
+							value={query}
+							onChange={(e) => setQuery(e.target.value)}
+						/>
+					</label>
+				</div>
+				<aside className="discover">
 					<h2>Topics</h2>
 					<div className="topics">
 						{["", ...topics].map((t) => (
@@ -117,17 +139,13 @@ function App() {
 							</button>
 						))}
 					</div>
-					<div className="profile">
-						<strong>{me}</strong>
-						<small>Fictional profile · Local demo</small>
-					</div>
 				</aside>
 				<div className="feed">
 					<header className="intro">
-						<h1>{view === "Journal" ? "The journal" : view}</h1>
+						<h1>{view === "Journal" ? "Community feed" : view}</h1>
 						<p>
 							{view === "Journal"
-								? "Field notes on design, the outdoors and everyday life."
+								? "A gathering for sketches, small discoveries and everyday stories."
 								: view === "Bookmarks"
 									? "The entries you’ve saved."
 									: "Your contributions to the journal."}
@@ -138,6 +156,9 @@ function App() {
 						<legend className="sr">Journal controls</legend>
 						{view === "Journal" && (
 							<div className="composer">
+								<span className="self-avatar" aria-hidden="true">
+									RV
+								</span>
 								<Editor
 									draftKey="aurora.draft.v1"
 									label="Share a field note"
@@ -163,15 +184,6 @@ function App() {
 							</div>
 						)}
 						<div className="filter">
-							<label className="search">
-								<Search />
-								<input
-									aria-label="Search entries"
-									placeholder="Search entries"
-									value={query}
-									onChange={(e) => setQuery(e.target.value)}
-								/>
-							</label>
 							<select
 								aria-label="Order entries"
 								value={order}

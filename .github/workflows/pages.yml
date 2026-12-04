@@ -1,4 +1,4 @@
-name: Check Aurora
+name: Check Lamma
 on:
   push:
     branches: [main]

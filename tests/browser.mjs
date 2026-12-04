@@ -1,14 +1,14 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome" }),
-	url = process.env.AURORA_URL || "http://localhost:4173/Aurora/";
+	url = process.env.AURORA_URL || "http://localhost:4173/Lamma/";
 try {
 	for (const width of [1280, 375]) {
 		const page = await browser.newPage({ viewport: { width, height: 820 } }),
 			errors = [];
 		page.on("pageerror", (e) => errors.push(e.message));
 		await page.goto(url);
-		await page.getByRole("heading", { name: "The journal" }).waitFor();
+		await page.getByRole("heading", { name: "Community feed" }).waitFor();
 		const text = "A walk before sunrise";
 		await page.getByLabel("Share a field note").fill(text);
 		await page.getByRole("button", { name: "Publish", exact: true }).focus();
@@ -20,7 +20,7 @@ try {
 		await card.getByLabel("Your comment").fill("Saw the same light.");
 		await card.getByRole("button", { name: "Add comment" }).click();
 		await page.reload();
-		await page.getByRole("button", { name: "Bookmarks", exact: true }).click();
+		await page.getByRole("button", { name: "Saved", exact: true }).click();
 		assert.equal(await card.count(), 1);
 		assert.equal(
 			await card
