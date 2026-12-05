@@ -35,3 +35,20 @@ In the composer, choose Photo for one JPEG, PNG or WebP (up to 6 MB). Preview it
 Choose Poll to ask a question with two to four distinct choices. Pick a duration of one, three or seven days. Polls start with zero votes. One vote on this device reveals the counts and percentages; voting closes at the displayed time. Other devices have independent journals.
 
 Design references: [X polls](https://help.x.com/en/using-x/x-polls), [Threads](https://about.fb.com/news/2023/07/introducing-threads-new-app-text-sharing/), [Facebook photo descriptions](https://www.facebook.com/help/214124458607871) and [Instagram alt text](https://www.facebook.com/help/instagram/503708446705527).
+
+### People and following
+
+Open a writer’s name to see their profile and filter the journal to their posts.
+Follow writers to build a separate Following feed. Profiles are fictional and the
+follow list lives in this browser only; it does not notify other people or sync
+across devices. Existing entries and drafts retain their original storage keys.
+
+Run the behavior check against a running production preview with
+`node tests/people-browser.mjs`. Set `LAMMA_URL` to test a deployed build or
+`CHROMIUM_EXECUTABLE` to use a system Chromium binary instead of Chrome.
+
+### Personal reading tools
+
+Reading settings lets you mute topics in Community and Following, change card spacing, see journal totals and download a JSON copy of your posts (including local images and comments). Import a version 1 journal JSON in Reading settings to preview and merge missing posts. The import accepts up to 4 MiB, 2,000 posts and 12 local photos. Existing IDs and corresponding community seed posts are skipped as whole posts, including their comments. Local preferences, follows, bios and drafts are outside the export. Saved entries can be filed under Read later, Ideas or Reference. Filter a view by media type or sort it by discussion size. Pin your own entries in My posts, edit or remove your local comments, enlarge photo attachments, and edit the short bio on your own profile.
+
+Photo and poll drafts are saved separately on this device. Reopen the matching composer after reload. Discard requires confirmation. Publishing clears that attachment draft after the post is saved.

@@ -1,3 +1,9 @@
+import {
+	emptyDraft,
+	draftKey,
+	decodeDraft,
+	type AttachmentDraft,
+} from "./draft";
 import { useEffect, useState } from "react";
 import {
 	castVote,
@@ -48,22 +54,52 @@ export function AttachmentComposer({
 	) => boolean;
 }) {
 	const [mode, setMode] = useState(""),
-		[text, setText] = useState(""),
-		[options, setOptions] = useState(["", ""]),
-		[days, setDays] = useState(1),
-		[src, setSrc] = useState(""),
-		[alt, setAlt] = useState(""),
+		[draft, setDraft] = useState(emptyDraft),
 		[error, setError] = useState(""),
-		[busy, setBusy] = useState(false);
+		[busy, setBusy] = useState(false),
+		[confirm, setConfirm] = useState(false),
+		[blocked, setBlocked] = useState(false);
+	const { text, options, days, src, alt } = draft;
 	function reset(next: string) {
 		setMode(next);
-		setText("");
-		setOptions(["", ""]);
-		setSrc("");
-		setAlt("");
 		setError("");
-		setDays(1);
+		setConfirm(false);
+		setBlocked(false);
+		try {
+			const raw = next ? localStorage.getItem(draftKey(next)) : null;
+			setDraft(raw === null ? emptyDraft() : decodeDraft(raw, next));
+		} catch {
+			setDraft(emptyDraft());
+			setBlocked(true);
+			setError("Stored draft could not be read. Discard it to start again.");
+		}
 	}
+	function save(fields: Partial<AttachmentDraft>) {
+		const next = { ...draft, ...fields };
+		setDraft(next);
+		try {
+			localStorage.setItem(draftKey(mode), JSON.stringify(next));
+			setError("");
+		} catch {
+			setError(
+				"Draft changes are only in memory. Your last saved draft is intact.",
+			);
+		}
+	}
+	function clear() {
+		try {
+			localStorage.removeItem(draftKey(mode));
+			reset("");
+		} catch {
+			setError("Unable to remove the saved draft.");
+		}
+	}
+	const setText = (text: string) => save({ text }),
+		setOptions = (options: string[]) => save({ options }),
+		setDays = (days: number) => save({ days }),
+		setSrc = (src: string) => save({ src }),
+		setAlt = (alt: string) => save({ alt });
+
 	return (
 		<div className="attachments">
 			<div className="attach-actions">
@@ -106,118 +142,143 @@ export function AttachmentComposer({
 									: { photo: { src, alt: alt.trim() } },
 							)
 						)
-							reset("");
+							clear();
 					}}
 				>
-					<label>
-						{mode === "Photo" ? "Caption" : "Poll question"}
-						<input
-							required
-							maxLength={400}
-							value={text}
-							onChange={(e) => setText(e.target.value)}
-						/>
-					</label>
-					{mode === "Poll" ? (
-						<>
-							{options.map((o, i) => (
-                                // biome-ignore lint/suspicious/noArrayIndexKey: Choice slots have fixed positions and can only be appended or removed from the end.
-								<label key={"choice-" + (i + 1)}>
-									Choice {i + 1}
+					<fieldset disabled={busy || blocked}>
+						<label>
+							{mode === "Photo" ? "Caption" : "Poll question"}
+							<input
+								required
+								maxLength={400}
+								value={text}
+								onChange={(e) => setText(e.target.value)}
+							/>
+						</label>
+						{mode === "Poll" ? (
+							<>
+								{options.map((o, i) => (
+									// biome-ignore lint/suspicious/noArrayIndexKey: Choice slots have fixed positions and can only be appended or removed from the end.
+									<label key={"choice-" + (i + 1)}>
+										Choice {i + 1}
+										<input
+											maxLength={60}
+											required
+											value={o}
+											onChange={(e) =>
+												setOptions(
+													options.map((v, j) => (j === i ? e.target.value : v)),
+												)
+											}
+										/>
+									</label>
+								))}
+								{options.length < 4 && (
+									<button
+										type="button"
+										onClick={() => setOptions([...options, ""])}
+									>
+										Add choice
+									</button>
+								)}
+								{options.length > 2 && (
+									<button
+										type="button"
+										onClick={() => setOptions(options.slice(0, -1))}
+									>
+										Remove last choice
+									</button>
+								)}
+								<label>
+									Duration
+									<select
+										value={days}
+										onChange={(e) => setDays(Number(e.target.value))}
+									>
+										{[1, 3, 7].map((d) => (
+											<option key={d} value={d}>
+												{d} {d === 1 ? "day" : "days"}
+											</option>
+										))}
+									</select>
+								</label>
+							</>
+						) : (
+							<>
+								<label>
+									Choose photo
 									<input
-										maxLength={60}
-										required
-										value={o}
-										onChange={(e) =>
-											setOptions(
-												options.map((v, j) => (j === i ? e.target.value : v)),
-											)
-										}
+										type="file"
+										disabled={busy}
+										accept="image/jpeg,image/png,image/webp"
+										onChange={async (e) => {
+											const f = e.target.files?.[0];
+											e.target.value = "";
+											if (!f) return;
+											setError("");
+											setBusy(true);
+											try {
+												setSrc(await preview(f));
+											} catch (err) {
+												setError(
+													err instanceof Error
+														? err.message
+														: "Cannot read this photo.",
+												);
+											} finally {
+												setBusy(false);
+											}
+										}}
 									/>
 								</label>
-							))}
-							{options.length < 4 && (
-								<button
-									type="button"
-									onClick={() => setOptions([...options, ""])}
-								>
-									Add choice
-								</button>
-							)}
-							{options.length > 2 && (
-								<button
-									type="button"
-									onClick={() => setOptions(options.slice(0, -1))}
-								>
-									Remove last choice
-								</button>
-							)}
-							<label>
-								Duration
-								<select
-									value={days}
-									onChange={(e) => setDays(Number(e.target.value))}
-								>
-									{[1, 3, 7].map((d) => (
-										<option key={d} value={d}>
-											{d} {d === 1 ? "day" : "days"}
-										</option>
-									))}
-								</select>
-							</label>
+								{src && (
+									<>
+										<img src={src} alt="Selected attachment preview" />
+										<button type="button" onClick={() => setSrc("")}>
+											Remove photo
+										</button>
+									</>
+								)}
+								<label>
+									Photo description
+									<input
+										required
+										maxLength={180}
+										value={alt}
+										onChange={(e) => setAlt(e.target.value)}
+									/>
+								</label>
+							</>
+						)}
+
+						<button
+							type="submit"
+							disabled={busy || blocked}
+							className="primary"
+						>
+							Publish {mode.toLowerCase()}
+						</button>
+					</fieldset>
+					{error && <p role="alert">{error}</p>}
+					<small>Reopen {mode} on this device to resume its saved draft.</small>
+					{confirm ? (
+						<>
+							<button type="button" onClick={clear}>
+								Confirm discard
+							</button>
+							<button type="button" onClick={() => setConfirm(false)}>
+								Keep draft
+							</button>
 						</>
 					) : (
-						<>
-							<label>
-								Choose photo
-								<input
-									type="file"
-									disabled={busy}
-									accept="image/jpeg,image/png,image/webp"
-									onChange={async (e) => {
-										const f = e.target.files?.[0];
-										e.target.value = "";
-										if (!f) return;
-										setError("");
-										setSrc("");
-										setBusy(true);
-										try {
-											setSrc(await preview(f));
-										} catch (err) {
-											setError(
-												err instanceof Error
-													? err.message
-													: "Cannot read this photo.",
-											);
-										} finally {
-											setBusy(false);
-										}
-									}}
-								/>
-							</label>
-							{src && (
-								<>
-									<img src={src} alt="Selected attachment preview" />
-									<button type="button" onClick={() => setSrc("")}>
-										Remove photo
-									</button>
-								</>
-							)}
-							<label>
-								Photo description
-								<input
-									required
-									maxLength={180}
-									value={alt}
-									onChange={(e) => setAlt(e.target.value)}
-								/>
-							</label>
-						</>
+						<button
+							type="button"
+							disabled={busy}
+							onClick={() => setConfirm(true)}
+						>
+							Discard draft
+						</button>
 					)}
-					{error && <p role="alert">{error}</p>}
-					<button type="submit" disabled={busy} className="primary">
-						Publish {mode.toLowerCase()}
-					</button>
 				</form>
 			)}
 		</div>

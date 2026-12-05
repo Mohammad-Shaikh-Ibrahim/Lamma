@@ -9,6 +9,8 @@ export type Post = {
 	saved: boolean;
 	replies: Reply[];
 	art?: boolean;
+	pinned?: boolean;
+	collection?: string;
 	poll?: Poll;
 	photo?: Photo;
 };

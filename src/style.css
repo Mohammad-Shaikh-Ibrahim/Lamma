@@ -901,3 +901,233 @@ select {
 .attachments button {
 	margin: 2px;
 }
+
+/* The people layer shares Lamma's warm editorial palette. */
+.nav-compact {
+	display: none;
+}
+.intro .eyebrow,
+.eyebrow {
+	color: var(--clay);
+	font:
+		700 11px / 1.5 system-ui,
+		sans-serif;
+	letter-spacing: 0.16em;
+	margin: 0 0 8px;
+}
+.person-link {
+	color: inherit;
+	font-weight: 700;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+.person-link:hover {
+	color: var(--clay);
+	text-decoration: underline;
+}
+.theme-peach {
+	--person-accent: #f1dfd1;
+}
+.theme-sage {
+	--person-accent: #dfe9db;
+}
+.theme-sand {
+	--person-accent: #eee4cb;
+}
+.profile-card {
+	background: var(--person-accent);
+	border: 1px solid var(--line);
+	border-radius: 17px;
+	padding: clamp(16px, 3vw, 32px);
+	margin-bottom: 18px;
+}
+.profile-heading {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.profile-heading .avatar {
+	width: 52px;
+	height: 52px;
+	background: #fffaf4;
+	flex: 0 0 52px;
+}
+.profile-heading h1 {
+	font-size: clamp(33px, 4.2vw, 51px);
+	letter-spacing: -0.03em;
+}
+.profile-card > p:not(.eyebrow) {
+	margin: 12px 0;
+}
+.profile-meta {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+.follow-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 44px;
+	background: var(--clay);
+	color: #fff;
+	font-weight: 650;
+	border-color: var(--clay);
+}
+.follow-button:hover {
+	background: #773329;
+	color: #fff;
+}
+.follow-button[aria-pressed="true"] {
+	background: #fffaf4;
+	color: #643225;
+}
+.people-notice {
+	color: #5e3b31;
+	margin: 6px 0 12px;
+}
+.people-module {
+	margin: 22px 0 14px;
+}
+.people-module h2 {
+	font-size: 19px;
+	margin: 0;
+}
+.people-module p {
+	margin: 6px 0 12px;
+	font-size: 13px;
+	color: #65594f;
+}
+.people-module ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.people-module li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 10px;
+	font-size: 14px;
+}
+.people-module li > svg {
+	width: 15px;
+	flex: none;
+	color: #356255;
+}
+.mini-avatar {
+	width: 27px;
+	height: 27px;
+	flex: 0 0 27px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--person-accent);
+	font-size: 10px;
+	font-weight: 750;
+}
+@media (max-width: 1100px) {
+	.discover > .people-module {
+		display: none;
+	}
+}
+@media (max-width: 700px) {
+	.nav-wide {
+		display: none;
+	}
+	.nav-compact {
+		display: inline;
+	}
+	.rail nav button {
+		padding-inline: 6px;
+	}
+}
+.reading {
+	border-block: 1px solid var(--line);
+	padding: 8px 0;
+	margin: 12px 0;
+}
+.reading summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.reading label,
+.shelf {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px;
+}
+.reading fieldset {
+	margin: 10px 0;
+}
+.compact article {
+	padding: 12px;
+	margin-bottom: 8px;
+}
+.compact .copy {
+	margin-block: 8px;
+}
+.filter,
+.tools,
+.by {
+	flex-wrap: wrap;
+}
+.comment-row {
+	border-inline-start: 2px solid var(--line);
+	padding: 8px 12px;
+	margin-block: 10px;
+}
+.comment-row p {
+	margin: 4px 0;
+}
+.photo-open {
+	padding: 0;
+	border: 0;
+	width: 100%;
+	cursor: zoom-in;
+}
+.feed dialog {
+	border: 0;
+	border-radius: 12px;
+	max-width: min(90vw, 1000px);
+	max-height: 90vh;
+}
+.feed dialog img {
+	max-height: 65vh;
+	object-fit: contain;
+}
+.feed dialog::backdrop {
+	background: #30281ecc;
+}
+.shelf {
+	font-size: 14px;
+}
+.feed article {
+	overflow-wrap: anywhere;
+}
+.feed .filter {
+	justify-content: space-between;
+}
+@media (max-width: 400px) {
+	.rail nav button {
+		padding-inline: 5px;
+	}
+	.filter select {
+		max-width: 100%;
+	}
+	.composer {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.composer .self-avatar {
+		display: none;
+	}
+	.attachments {
+		grid-column: 1;
+	}
+	.feed .tools {
+		margin-inline-start: 0;
+	}
+}

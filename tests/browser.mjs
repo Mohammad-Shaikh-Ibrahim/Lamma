@@ -1,6 +1,6 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
-const browser = await chromium.launch({ channel: "chrome" }),
+const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {channel:"chrome"}),
 	url = process.env.AURORA_URL || "http://localhost:4173/Lamma/";
 try {
 	for (const width of [1280, 375]) {

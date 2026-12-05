@@ -1,6 +1,6 @@
 import {chromium} from '@playwright/test'
 import assert from 'node:assert/strict'
-const b=await chromium.launch({channel:'chrome'}),url=process.env.AURORA_URL||'http://localhost:4175/Lamma/'
+const b=await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {channel:'chrome'}),url=process.env.AURORA_URL||'http://localhost:4175/Lamma/'
 try{for(const width of [375,820,1280]){
  const p=await b.newPage({viewport:{width,height:860}})
  await p.addInitScript(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw new DOMException('Cancelled','AbortError')}});Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined})})

@@ -1,6 +1,9 @@
+import { CommentTools, PhotoViewer, shelves } from "./Reading";
 import { PollCard } from "./Attachments";
 import { Bookmark, Heart, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { PersonLink } from "../people/People";
+import { personFor } from "../people/model";
 import { Editor } from "../../shared/Editor";
 import { Share, slug } from "./Share";
 import { me, type Post } from "./model";
@@ -15,6 +18,7 @@ export function Entry({
 }) {
 	const [mode, setMode] = useState(""),
 		[thread, setThread] = useState(false);
+	const person = personFor(p.author);
 	return (
 		<article id={slug(p) ? "entry-" + slug(p) : undefined} tabIndex={-1}>
 			<header className="by">
@@ -25,11 +29,23 @@ export function Entry({
 						.join("")}
 				</span>
 				<div>
-					<strong>{p.author}</strong>
+					{person ? (
+						<PersonLink person={person} />
+					) : (
+						<strong>{p.author}</strong>
+					)}
 					<small>{p.topic}</small>
 				</div>
 				{p.author === me && (
 					<div className="tools">
+						<button
+							type="button"
+							aria-label="Pin to my posts"
+							aria-pressed={!!p.pinned}
+							onClick={() => update((v) => ({ ...v, pinned: !v.pinned }))}
+						>
+							{p.pinned ? "Pinned" : "Pin"}
+						</button>
 						<button type="button" onClick={() => setMode("edit")}>
 							Edit
 						</button>
@@ -67,7 +83,7 @@ export function Entry({
 			)}
 			{p.photo && (
 				<figure>
-					<img src={p.photo.src} alt={p.photo.alt} />
+					<PhotoViewer src={p.photo.src} alt={p.photo.alt} />
 				</figure>
 			)}
 			{p.poll && <PollCard poll={p.poll} update={update} />}
@@ -115,16 +131,45 @@ export function Entry({
 				</button>
 				<Share post={p} />
 			</footer>
+			{p.saved && (
+				<label className="shelf">
+					Collection{" "}
+					<select
+						aria-label="Collection"
+						value={p.collection || shelves[0]}
+						onChange={(e) =>
+							update((v) => ({ ...v, collection: e.target.value }))
+						}
+					>
+						{shelves.map((k) => (
+							<option key={k}>{k}</option>
+						))}
+					</select>
+				</label>
+			)}
 			{thread && (
 				<section className="thread">
 					<h3>Comments</h3>
 					{p.replies.length === 0 && <p>Start the conversation.</p>}
 					{p.replies.map((r) => (
-						<p key={r.id}>
-							<strong>{me}</strong>
-							<br />
-							{r.text}
-						</p>
+						<CommentTools
+							key={r.id}
+							reply={r}
+							edit={(text) =>
+								update((v) => ({
+									...v,
+									replies: v.replies.map((x) =>
+										x.id === r.id ? { ...x, text } : x,
+									),
+								}))
+							}
+							remove={() =>
+								update((v) => ({
+									...v,
+									replies: v.replies.filter((x) => x.id !== r.id),
+								}))
+							}
+						/>
 					))}
 					<Editor
 						label="Your comment"
